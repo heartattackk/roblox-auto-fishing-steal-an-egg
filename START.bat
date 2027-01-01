@@ -15,7 +15,7 @@ if errorlevel 1 (
     exit /b
 )
 echo Checking the needed parts. The first time takes a few minutes...
-%PY% -m pip install --quiet opencv-python mss numpy pydirectinput keyboard
+%PY% -m pip install --quiet opencv-python mss numpy keyboard
 if errorlevel 1 (
     echo Install failed. Check your internet and try again.
     pause

@@ -8,7 +8,7 @@ A Windows screen-reading and mouse-automation script for Roblox's *Steal An Egg*
 
 ## 2. Features
 
-- **Hotkeys:**
+- **Controls & Hotkeys** (GUI buttons also include a 3-second countdown):
   - `F7`: Capture and save the bite sign (`bite.png`) with your cursor centered on it.
   - `F6`: Start or pause the fishing loop (place your cursor on the water first).
   - `F8`: Quit the script cleanly.
@@ -25,7 +25,7 @@ A Windows screen-reading and mouse-automation script for Roblox's *Steal An Egg*
 
 - **Runtime:** Python 3 (Windows; `START.bat` uses the `py` launcher)
 - **Standard library:** `ctypes`, `json`, `os`, `threading`, `time`, `tkinter`
-- **Third-party packages:** `opencv-python` (`cv2`), `keyboard`, `mss`, `numpy`, `pydirectinput`
+- **Third-party packages:** `opencv-python` (`cv2`), `keyboard`, `mss`, `numpy`
 - **APIs / Databases:** None
 
 ---
@@ -33,10 +33,11 @@ A Windows screen-reading and mouse-automation script for Roblox's *Steal An Egg*
 ## 4. Project Structure
 
 ```text
-roblox_auto_fishing/
+roblox-auto-fishing-steal-an-egg/
 ├── auto_fishing.py   # Main GUI, hotkeys (F6/F7/F8), screen capture, and auto-click loop
 ├── START.bat         # Windows launcher that checks Python/py and installs missing packages
 ├── .gitignore        # Keeps generated local calibration files and caches out of Git
+├── LICENSE           # MIT License
 └── README.md         # Setup, usage, and repository notes
 ```
 
@@ -47,8 +48,8 @@ roblox_auto_fishing/
 ## 5. Setup & How to Run
 
 ```bash
-git clone <YOUR_REPO_URL>
-cd <repo-name>
+git clone https://github.com/heartattackk/roblox-auto-fishing-steal-an-egg.git
+cd roblox-auto-fishing-steal-an-egg
 py --version
 ```
 
@@ -57,7 +58,7 @@ py --version
   1. Install Python from `python.org/downloads/` if you do not have it.
   2. Press the **Windows key**, type `cmd`, press **Enter**, and run:
      ```cmd
-     py -m pip install opencv-python keyboard mss numpy pydirectinput
+     py -m pip install opencv-python keyboard mss numpy
      ```
   3. Double-click `START.bat` again.
 - **First-time calibration:** Open the game, hover your cursor over the middle of the bite sign, and press `F7` to generate `bite.png` and `settings.json`.
@@ -82,5 +83,5 @@ py --version
 
 ### Future Improvements
 - Add a `requirements.txt` pinned to tested Windows package versions.
-- Validate `bite.png` presence in the UI with a clear prompt to press `F7` before starting.
+- Save slider changes (`cast_hold`, `click_rate`, `after_catch`) to `settings.json` on exit so they persist across sessions.
 - Expose `MATCH` and timeout sliders in the window so users do not have to edit constants in `auto_fishing.py`.
