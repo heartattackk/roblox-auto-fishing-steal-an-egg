@@ -1,0 +1,13 @@
+# Generated per-device calibration and settings
+bite.png
+settings.json
+
+# Editor, Python cache, and optional build outputs
+.vscode/
+__pycache__/
+*.py[cod]
+*$py.class
+build/
+dist/
+*.spec
+*.zip
